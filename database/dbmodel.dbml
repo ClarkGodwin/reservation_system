@@ -27,6 +27,9 @@ Table Services {
 
 Table Users_Services {
     id int [primary key, increment]
+    user_id int [ref: > Users.id]
+    service_id int [ref: > Services.id]
+    hourly_price int [not null]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
