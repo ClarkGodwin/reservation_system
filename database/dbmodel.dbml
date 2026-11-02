@@ -24,3 +24,9 @@ Table Services {
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
+
+Table Users_Services {
+    id int [primary key, increment]
+    created_at datetime [default: `now()`]
+    updated_at datetime [default: `now()`]
+}
