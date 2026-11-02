@@ -33,3 +33,9 @@ Table Users_Services {
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
+
+Table Slots {
+    id int [primary key, increment]
+    created_at datetime [default: `now()`]
+    updated_at datetime [default: `now()`]
+}
