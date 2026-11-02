@@ -12,7 +12,7 @@ Table Users {
     email varchar(20) [unique, not null]
     email_verified_at date
     password varchar(255) [not null]
-    role User_roles
+    role User_roles [not null]
     avatar varchar(255)
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
@@ -20,6 +20,7 @@ Table Users {
 
 Table Services {
     id int [primary key, increment]
+    name varchar(15) [not null]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
