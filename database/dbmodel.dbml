@@ -17,3 +17,9 @@ Table Users {
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
+
+Table Services {
+    id int [primary key, increment]
+    created_at datetime [default: `now()`]
+    updated_at datetime [default: `now()`]
+}
