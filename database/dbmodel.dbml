@@ -41,6 +41,10 @@ Table Availability_Rules {
 
 Enum Booking_status {
     pending
+    canceled
+    expired
+    confirmed
+    completed
 }
 
 Table Booking {
