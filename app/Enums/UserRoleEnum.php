@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum UserStatusEnum : string
+enum UserRoleEnum : string
 {
     case Client = 'client';
     case Vendor = 'vendor';
