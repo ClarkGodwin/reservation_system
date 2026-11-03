@@ -41,7 +41,7 @@ Table Availability_Rules {
 
 Enum Booking_status {
     pending
-    canceled
+    cancelled
     expired
     confirmed
     completed
@@ -54,6 +54,13 @@ Table Booking {
     day smallint [not null]
     start_time varchar(4) [not null]
     end_time varchar(4) [not null]
+    status Booking_status [default: Booking_status.pending]
+    expires_at varchar(4) // only if the status is pending
+    confirmation_email_sent_at varchar(4)
+    reminder_email_sent_at varchar(4)
+    cancelled_at varchar(4)
+    cancelled_by int [ref: > Users.id]
+    cancellation_reason varchar(100)
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
