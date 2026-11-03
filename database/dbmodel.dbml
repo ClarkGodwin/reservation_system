@@ -20,7 +20,7 @@ Table Users {
 
 Table Services {
     id int [primary key, increment]
-    vendor_id int [ref: > Users.id]
+    vendor_id int [ref: > Users.id, not null]
     name varchar(15) [not null]
     description text [not null]
     duration_minutes smallint [not null]
@@ -31,7 +31,7 @@ Table Services {
 
 Table Availability_Rules {
     id   int [primary key, increment]
-    vendor_id int [ref: > Users.id]
+    vendor_id int [ref: > Users.id, not null]
     weekdays varchar(7) [not null]
     start_time varchar(4) [not null]
     end_time varchar(4) [not null]
@@ -49,8 +49,8 @@ Enum Booking_status {
 
 Table Booking {
     id   int [primary key, increment]
-    customer_id int [ref: > Users.id]
-    service_id int [ref: > Services.id]
+    customer_id int [ref: > Users.id, not null]
+    service_id int [ref: > Services.id, not null]
     day smallint [not null]
     start_time varchar(4) [not null]
     end_time varchar(4) [not null]
@@ -61,6 +61,17 @@ Table Booking {
     cancelled_at varchar(4)
     cancelled_by int [ref: > Users.id]
     cancellation_reason varchar(100)
+    created_at datetime [default: `now()`]
+    updated_at datetime [default: `now()`]
+}
+
+Table Booking_Log {
+    id   int [primary key, increment]
+    booking_id int [ref: > Booking.id, not null]
+    from_status Booking_status [not null]
+    to_status Booking_status [not null]
+    actor_id int [ref: > Users.id] //if null, it means it was done by the system
+    note varchar(100)
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
