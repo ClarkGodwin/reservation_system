@@ -2,7 +2,7 @@
 
 Enum User_roles{
     client
-    seller
+    vendor
     admin
 }
 
@@ -20,21 +20,16 @@ Table Users {
 
 Table Services {
     id int [primary key, increment]
+    vendor_id int [ref: > Users.id]
     name varchar(15) [not null]
+    description text [not null]
+    duration_minutes smallint [not null]
+    price_per_duration smallint [not null]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
 
-Table Users_Services {
-    id int [primary key, increment]
-    user_id int [ref: > Users.id]
-    service_id int [ref: > Services.id]
-    hourly_price int [not null]
-    created_at datetime [default: `now()`]
-    updated_at datetime [default: `now()`]
-}
-
-Table Slots {
+Table Availability_Rules {
     id   int [primary key, increment]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
