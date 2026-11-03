@@ -39,9 +39,17 @@ Table Availability_Rules {
     updated_at datetime [default: `now()`]
 }
 
+Enum Booking_status {
+    pending
+}
+
 Table Booking {
     id   int [primary key, increment]
-    vendor_id int [ref: > Users.id]
+    customer_id int [ref: > Users.id]
+    service_id int [ref: > Services.id]
+    day smallint [not null]
+    start_time varchar(4) [not null]
+    end_time varchar(4) [not null]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
