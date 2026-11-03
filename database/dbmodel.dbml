@@ -38,3 +38,10 @@ Table Availability_Rules {
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
+
+Table Booking {
+    id   int [primary key, increment]
+    vendor_id int [ref: > Users.id]
+    created_at datetime [default: `now()`]
+    updated_at datetime [default: `now()`]
+}
