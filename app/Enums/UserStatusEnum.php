@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum UserStatusEnum
+enum UserStatusEnum : string
 {
-    //
+    case Client = 'client';
+    case Vendor = 'vendor';
+    case Admin = 'admin';
 }
