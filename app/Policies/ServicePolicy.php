@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRoleEnum;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -29,7 +30,7 @@ class ServicePolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->role == UserRoleEnum::Vendor->value;
     }
 
     /**
@@ -37,7 +38,7 @@ class ServicePolicy
      */
     public function update(User $user, Service $service): bool
     {
-        return false;
+        return $service->user()->id == $user->id;
     }
 
     /**
@@ -45,7 +46,8 @@ class ServicePolicy
      */
     public function delete(User $user, Service $service): bool
     {
-        return false;
+        return $service->user()->id == $user->id ||
+            $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
