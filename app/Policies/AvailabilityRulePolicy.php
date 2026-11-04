@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRoleEnum;
 use App\Models\AvailabilityRule;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -29,7 +30,7 @@ class AvailabilityRulePolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->role == UserRoleEnum::Vendor->value;
     }
 
     /**
@@ -37,7 +38,7 @@ class AvailabilityRulePolicy
      */
     public function update(User $user, AvailabilityRule $availabilityRule): bool
     {
-        return false;
+        return $availabilityRule->user()->id == $user->id;
     }
 
     /**
@@ -45,7 +46,8 @@ class AvailabilityRulePolicy
      */
     public function delete(User $user, AvailabilityRule $availabilityRule): bool
     {
-        return false;
+        return $availabilityRule->user()->id == $user->id ||
+            $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
