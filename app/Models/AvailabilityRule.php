@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -22,4 +23,14 @@ class AvailabilityRule extends Model
 {
     /** @use HasFactory<\Database\Factories\AvailabilityRuleFactory> */
     use HasFactory;
+
+    /**
+     * Only the user with the vendor role can create services
+     * This function creates the relationship between the user model and the service model
+     *
+     * @return BelongsTo<User, AvailabilityRule>
+     */
+    public function user() : BelongsTo {
+        return $this->belongsTo(User::class);
+    }
 }

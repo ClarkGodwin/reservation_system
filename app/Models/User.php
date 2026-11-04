@@ -46,6 +46,16 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Only the user with the vendor role can create services
+     * This function creates the relationship between the user model and the service model
+     *
+     * @return HasMany<AvailabilityRule, User>
+     */
+    public function availabilityRules() : HasMany {
+        return $this->hasMany(AvailabilityRule::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
