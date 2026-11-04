@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Service;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,11 @@ class ServiceFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            "vendor_id" => User::inRandomOrder('id')->first()->id,
+            "name" => $this->faker->sentence(),
+            "description" => $this->faker->paragraph(100),
+            "duration_minutes" => $this->faker->randomElement([15, 30 , 60, 90, 120]),
+            "price_per_duration" => $this->faker->numberBetween(1, 500),
         ];
     }
 }
