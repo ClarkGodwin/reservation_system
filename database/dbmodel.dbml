@@ -32,7 +32,7 @@ Table Services {
 Table Availability_Rules {
     id   int [primary key, increment]
     vendor_id int [ref: > Users.id, not null]
-    weekdays varchar(7) [not null]
+    weekdays varchar(15) [not null]
     start_time varchar(5) [not null]
     end_time varchar(5) [not null]
     created_at datetime [default: `now()`]
