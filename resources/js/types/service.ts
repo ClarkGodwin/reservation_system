@@ -1,4 +1,4 @@
-export type Servie = {
+export type Service = {
     id: number;
     vendor_id: number;
     name: string;
@@ -7,5 +7,4 @@ export type Servie = {
     price_per_duration: number;
     created_at: string;
     updated_at: string;
-    [key: string]: unknown;
 };
