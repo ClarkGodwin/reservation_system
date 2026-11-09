@@ -22,8 +22,6 @@ class UpdateServiceRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return ServiceRules::get();
     }
 }

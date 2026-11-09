@@ -22,8 +22,6 @@ class StoreServiceRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return ServiceRules::get();
     }
 }
