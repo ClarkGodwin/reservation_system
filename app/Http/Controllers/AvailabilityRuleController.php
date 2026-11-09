@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreAvailabilityRuleRequest;
-use App\Http\Requests\UpdateAvailabilityRuleRequest;
+use App\Http\Requests\AvailabilityRule\StoreAvailabilityRuleRequest;
+use App\Http\Requests\AvailabilityRule\UpdateAvailabilityRuleRequest;
 use App\Models\AvailabilityRule;
 
 class AvailabilityRuleController extends Controller

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\AvailabilityRule;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreAvailabilityRuleRequest extends FormRequest
+class UpdateAvailabilityRuleRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
