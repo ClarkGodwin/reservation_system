@@ -14,8 +14,8 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $vendor_id
  * @property string $weekdays
- * @property string $start_time
- * @property string $end_time
+ * @property Carbon $start_time
+ * @property Carbon $end_time
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
