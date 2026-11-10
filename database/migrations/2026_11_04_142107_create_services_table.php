@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->foreign('vendor_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->foreign('vendor_id')->on('id')->references('users')->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->string('name')->nullable(false);
             $table->text('description')->nullable(true);
             $table->tinyInteger('duration_minutes')->nullable(false);

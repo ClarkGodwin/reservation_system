@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
+            $table->foreign('customer_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->foreignId('service_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
+            $table->smallInteger('day')->nullable(false);
+            $table->string('start_time', 4)->nullable(false);
+            $table->string('end_time', 4)->nullable(false);
+            $table->string('')
             $table->timestamps();
         });
     }
