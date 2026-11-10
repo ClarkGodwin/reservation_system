@@ -28,19 +28,13 @@ class AvailabilityRuleFactory extends Factory
                 '1-2, 4, 6-7',
             ]),
 
-            'start_time' => $this->faker->randomElement([
-                '07:00',
-                '07:30',
-                '08:00',
-                '09:00',
-            ]),
+            'start_time' => $this->faker
+                ->dateTimeBetween('now', '+1 hour')
+                ->format('Y-m-d H:i:s'),
 
-            'end_time' => $this->faker->randomElement([
-                '09:30',
-                '10:00',
-                '10:30',
-                '11:00',
-            ])
+            'end_time' => $this->faker
+                ->dateTimeBetween('+2 hour', '+3 hour')
+                ->format('Y-m-d H:i:s'),
         ];
     }
 }

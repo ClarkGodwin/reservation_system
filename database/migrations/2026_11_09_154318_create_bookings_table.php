@@ -24,7 +24,7 @@ return new class extends Migration
             $table->timestamp('confirmation_email_sent_at');
             $table->timestamp('reminder_email_sent_at');
             $table->timestamp('cancelled_at');
-            $table->foreign('cancelled_by')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->foreign('cancelled_by')->on('id')->references('users')->cascadeOnDelete();
             $table->string('cancellation_reason');
             $table->timestamps();
         });
