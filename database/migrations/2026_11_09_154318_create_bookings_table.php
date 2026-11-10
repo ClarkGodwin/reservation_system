@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreign('customer_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
             $table->foreignId('service_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->smallInteger('day')->nullable(false);
-            $table->string('start_time', 4)->nullable(false);
-            $table->string('end_time', 4)->nullable(false);
+            $table->dateTime('start_time')->nullable(false);
+            $table->dateTime('end_time')->nullable(false);
             $table->string('status')->nullable(false)->default(BookingStatusEnum::Pending->value);
             $table->timestamps();
         });
