@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
+ * Any modification here has to match the typescript's AvailabilityRule exported type in availabilityrule.ts file
+ *
  * @property int $id
  * @property int $vendor_id
  * @property string $weekdays

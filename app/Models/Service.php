@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Support\Carbon;
 
 /**
+ * Any modification here has to match the typescript's Service exported type in service.ts file
+ *
  * @property int $id
  * @property int $vendor_id
  * @property string $name

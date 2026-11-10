@@ -1,3 +1,7 @@
+/**
+ * Any modification here has to match the AvailabilityRule.php model
+ */
+
 export type AvailabilityRule = {
     id: number;
     vendor_id: number;

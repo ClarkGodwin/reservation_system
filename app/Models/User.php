@@ -14,6 +14,8 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 
 /**
+ * Any modification here has to match the typescript's User exported type in auth.ts file
+ *
  * @property int $id
  * @property string $name
  * @property string $email

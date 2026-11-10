@@ -1,3 +1,7 @@
+/**
+ * Any modification here has to match the Service.php model
+ */
+
 export type Service = {
     id: number;
     vendor_id: number;

@@ -1,3 +1,7 @@
+/**
+ * Any modification here has to match the User.php model
+ */
+
 export type User = {
     id: number;
     name: string;
@@ -13,7 +17,7 @@ export type Auth = {
     user: User;
 };
 
-export enum UserRoleEnum {
+export enum UserRoleEnum { //it has to match the UserRoleEnum.php file in app/Enum folder
     Client = 'client',
     Vendor = 'vendor',
     Admin = 'admin',
