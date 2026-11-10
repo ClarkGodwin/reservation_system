@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Enums\BookingStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -18,7 +19,7 @@ return new class extends Migration
             $table->smallInteger('day')->nullable(false);
             $table->string('start_time', 4)->nullable(false);
             $table->string('end_time', 4)->nullable(false);
-            $table->string('')
+            $table->string('status')->nullable(false)->default(BookingStatusEnum::Pending->value);
             $table->timestamps();
         });
     }
