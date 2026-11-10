@@ -20,6 +20,12 @@ return new class extends Migration
             $table->dateTime('start_time')->nullable(false);
             $table->dateTime('end_time')->nullable(false);
             $table->string('status')->nullable(false)->default(BookingStatusEnum::Pending->value);
+            $table->dateTime('expired_at');
+            $table->timestamp('confirmation_email_sent_at');
+            $table->timestamp('reminder_email_sent_at');
+            $table->timestamp('cancelled_at');
+            $table->foreign('cancelled_by')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->string('cancellation_reason');
             $table->timestamps();
         });
     }
