@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Enums\BookingStatusEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -15,6 +16,7 @@ use Illuminate\Support\Carbon;
  * @property int $day
  * @property Carbon $start_time
  * @property Carbon $end_time
+ * @property string $status
  * @property Carbon|null $expired_at
  * @property Carbon|null $reminder_email_sent_at
  * @property Carbon|null $confirmation_email_sent_at
@@ -29,4 +31,16 @@ class Booking extends Model
 {
     /** @use HasFactory<\Database\Factories\BookingFactory> */
     use HasFactory;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'status' => BookingStatusEnum::class,
+        ];
+    }
 }
