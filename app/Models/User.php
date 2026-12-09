@@ -58,6 +58,17 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Only the user with the client role can book services, either the vendor or the client can cancell it
+     *
+     * This function creates the relationship between the user model and the booking model
+     *
+     * @return HasMany<AvailabilityRule, User>
+     */
+    public function bookings() : HasMany {
+        return $this->hasMany(AvailabilityRule::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

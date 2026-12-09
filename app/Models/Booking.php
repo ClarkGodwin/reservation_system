@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Enums\BookingStatusEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -31,6 +32,17 @@ class Booking extends Model
 {
     /** @use HasFactory<\Database\Factories\BookingFactory> */
     use HasFactory;
+
+    /**
+     * Only the user with the client role can book services, either the vendor or the client can cancell it
+     *
+     * This function creates the relationship between the user model and the service model
+     *
+     * @return BelongsTo<User, Booking>
+     */
+    public function user() : BelongsTo {
+        return $this->belongsTo(User::class);
+    }
 
     /**
      * Get the attributes that should be cast.
