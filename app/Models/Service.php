@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -34,6 +35,14 @@ class Service extends Model
      */
     public function user() : BelongsTo {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * to link all the bookings that were made for a specific service
+     * @return HasMany<Booking, Service>
+     */
+    public function bookings() : HasMany {
+        return $this->hasMany(Booking::class);
     }
 
 }

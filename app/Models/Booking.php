@@ -45,6 +45,14 @@ class Booking extends Model
     }
 
     /**
+     * to link the booked service
+     * @return BelongsTo<Service, Booking>
+     */
+    public function service() : BelongsTo {
+        return $this->belongsTo(Service::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
