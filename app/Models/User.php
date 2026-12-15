@@ -62,10 +62,10 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * This function creates the relationship between the user model and the booking model
      *
-     * @return HasMany<AvailabilityRule, User>
+     * @return HasMany<Booking, User>
      */
     public function bookings() : HasMany {
-        return $this->hasMany(AvailabilityRule::class);
+        return $this->hasMany(Booking::class, 'customer_id');
     }
 
     /**
