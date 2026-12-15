@@ -40,8 +40,16 @@ class Booking extends Model
      *
      * @return BelongsTo<User, Booking>
      */
-    public function user() : BelongsTo {
+    public function customer() : BelongsTo {
         return $this->belongsTo(User::class, 'customer_id');
+    }
+
+    /**
+     * to link to the user who canceled the reservation if it's not the system
+     * @return BelongsTo<User, Booking>
+     */
+    public function cancled_by() : BelongsTo {
+        return $this->belongsTo(User::class, 'canceled_by');
     }
 
     /**

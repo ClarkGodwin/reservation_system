@@ -69,6 +69,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * to link to eventual reservations that have been cancled by the user
+     * @return HasMany<Booking, User>
+     */
+    public function bookings_cancelled() : HasMany {
+        return $this->hasMany(Booking::class, 'canceled_by');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
