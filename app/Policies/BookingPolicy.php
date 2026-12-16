@@ -47,7 +47,7 @@ class BookingPolicy
      */
     public function delete(User $user, Booking $booking): bool
     {
-        return false;
+        return $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
