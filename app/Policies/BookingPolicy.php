@@ -21,7 +21,9 @@ class BookingPolicy
      */
     public function view(User $user, Booking $booking): bool
     {
-        return $user->id == $booking->customer->id || $user->id == $booking->service->creator->id || $user->role == UserRoleEnum::Admin->value;
+        return $user->id == $booking->customer->id
+            || $user->id == $booking->service->creator->id
+            || $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
@@ -29,7 +31,7 @@ class BookingPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->role == UserRoleEnum::Client->value;
     }
 
     /**
