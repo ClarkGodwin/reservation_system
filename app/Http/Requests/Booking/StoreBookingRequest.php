@@ -22,8 +22,6 @@ class StoreBookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return BookingRules::get();
     }
 }
