@@ -59,7 +59,7 @@ Table Booking {
     confirmation_email_sent_at datetime
     reminder_email_sent_at datetime
     cancelled_at datetime
-    cancelled_by int [ref: > Users.id]
+    cancelled_by int [ref: >? Users.id]
     cancellation_reason varchar(100)
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
@@ -70,7 +70,7 @@ Table Booking_Log {
     booking_id int [ref: > Booking.id, not null]
     from_status Booking_status [not null]
     to_status Booking_status [not null]
-    actor_id int [ref: > Users.id] //if null, it means it was done by the system
+    actor_id int [ref: >? Users.id] //if null, it means it was done by the system
     note varchar(100)
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
