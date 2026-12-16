@@ -31,14 +31,16 @@ class Service extends Model
      * Only the user with the vendor role can create services
      * This function creates the relationship between the user model and the service model
      *
+     * To link to the user who created the service
+     *
      * @return BelongsTo<User, Service>
      */
-    public function user() : BelongsTo {
-        return $this->belongsTo(User::class);
+    public function creator() : BelongsTo {
+        return $this->belongsTo(User::class, 'vendor_id');
     }
 
     /**
-     * to link all the bookings that were made for a specific service
+     * to link to all the bookings that were made for a specific service
      * @return HasMany<Booking, Service>
      */
     public function bookings() : HasMany {

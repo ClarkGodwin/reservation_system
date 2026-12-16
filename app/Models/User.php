@@ -41,26 +41,28 @@ class User extends Authenticatable implements MustVerifyEmail
      * Only the user with the vendor role can create services
      * This function creates the relationship between the user model and the service model
      *
+     * To link to the services that were created by a vendor(user model)
+     *
      * @return HasMany<Service, User>
      */
     public function services() : HasMany {
-        return $this->hasMany(Service::class);
+        return $this->hasMany(Service::class, 'vendor_id');
     }
 
     /**
-     * Only the user with the vendor role can create services
-     * This function creates the relationship between the user model and the service model
+     * To link to the availabilityRules of a vendor(user model)
      *
      * @return HasMany<AvailabilityRule, User>
      */
     public function availabilityRules() : HasMany {
-        return $this->hasMany(AvailabilityRule::class);
+        return $this->hasMany(AvailabilityRule::class, 'vendor_id');
     }
 
     /**
      * Only the user with the client role can book services, either the vendor or the client can cancell it
-     *
      * This function creates the relationship between the user model and the booking model
+     *
+     * to link  to  the booked services by a client(user model)
      *
      * @return HasMany<Booking, User>
      */

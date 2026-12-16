@@ -21,7 +21,7 @@ class BookingPolicy
      */
     public function view(User $user, Booking $booking): bool
     {
-        return false;
+        return $user->id == $booking->customer()->id || $user->id == $booking->service()->author;
     }
 
     /**

@@ -35,8 +35,9 @@ class Booking extends Model
 
     /**
      * Only the user with the client role can book services, either the vendor or the client can cancell it
+     * This function creates the relationship between the user model and the booking model
      *
-     * This function creates the relationship between the user model and the service model
+     * To link the booking model to the user model
      *
      * @return BelongsTo<User, Booking>
      */

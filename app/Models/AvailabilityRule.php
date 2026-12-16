@@ -27,12 +27,11 @@ class AvailabilityRule extends Model
     use HasFactory;
 
     /**
-     * Only the user with the vendor role can create services
-     * This function creates the relationship between the user model and the service model
+     * to link to the vendor who created the specific availabilityrule model
      *
      * @return BelongsTo<User, AvailabilityRule>
      */
-    public function user() : BelongsTo {
-        return $this->belongsTo(User::class);
+    public function creator() : BelongsTo {
+        return $this->belongsTo(User::class, 'vendor_id');
     }
 }
