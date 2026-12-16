@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRoleEnum;
 use App\Models\BookingLog;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -21,7 +22,9 @@ class BookingLogPolicy
      */
     public function view(User $user, BookingLog $bookingLog): bool
     {
-        return false;
+        return $user->id == $bookingLog->booking->customer_id
+            || $user->id == $bookingLog->booking->service->creator->id
+            || $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
@@ -45,7 +48,7 @@ class BookingLogPolicy
      */
     public function delete(User $user, BookingLog $bookingLog): bool
     {
-        return false;
+        return $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
