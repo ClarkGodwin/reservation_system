@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreBookingLogRequest;
-use App\Http\Requests\UpdateBookingLogRequest;
+use App\Http\Requests\BookingLog\StoreBookingLogRequest;
+use App\Http\Requests\BookingLog\UpdateBookingLogRequest;
 use App\Models\BookingLog;
 
 class BookingLogController extends Controller
