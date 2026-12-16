@@ -9,12 +9,12 @@ export type Booking = {
     start_time : string;
     end_time : string;
     status : BookingStatusEnum;
-    expired_at : string;
-    reminder_email_sent_at : string;
-    confirmation_email_sent_at : string;
-    cancelled_at : string;
-    cancelled_by : number;
-    cancellation_reason : string;
+    expired_at? : string;
+    reminder_email_sent_at? : string;
+    confirmation_email_sent_at? : string;
+    cancelled_at? : string;
+    cancelled_by? : number;
+    cancellation_reason? : string;
     created_at : string;
     updated_at : string;
 }
