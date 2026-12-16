@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $confirmation_email_sent_at
  * @property Carbon|null $canceled_at
  * @property int|null $cancelled_by
- * @property string|null $cancelled_reason
+ * @property string|null $cancellation_reason
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
