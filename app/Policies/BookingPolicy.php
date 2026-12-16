@@ -2,9 +2,9 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRoleEnum;
 use App\Models\Booking;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class BookingPolicy
 {
@@ -21,7 +21,7 @@ class BookingPolicy
      */
     public function view(User $user, Booking $booking): bool
     {
-        return $user->id == $booking->customer()->id || $user->id == $booking->service()->author;
+        return $user->id == $booking->customer->id || $user->id == $booking->service->creator->id || $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
