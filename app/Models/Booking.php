@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Enums\Enums\BookingStatusEnum;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -59,6 +60,14 @@ class Booking extends Model
      */
     public function service() : BelongsTo {
         return $this->belongsTo(Service::class);
+    }
+
+    /**
+     * to link to all the BookingLog class elements the Booking class element has
+     * @return HasMany<BookingLog, Booking>
+     */
+    public function bookingLogs() : HasMany {
+        return $this->hasMany(BookingLog::class);
     }
 
     /**

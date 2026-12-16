@@ -27,9 +27,13 @@ class BookingLog extends Model
     /** @use HasFactory<\Database\Factories\BookingLogFactory> */
     use HasFactory;
 
-    // public function booking() : BelongsTo {
-    //     return $this->belongsTo(Booking::class);
-    // }
+    /**
+     * to link to the Booking class element the BookingLog class element belongs to
+     * @return BelongsTo<Booking, BookingLog>
+     */
+    public function booking() : BelongsTo {
+        return $this->belongsTo(Booking::class);
+    }
 
     /**
      * Get the attributes that should be cast.
