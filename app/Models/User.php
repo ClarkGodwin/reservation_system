@@ -74,8 +74,16 @@ class User extends Authenticatable implements MustVerifyEmail
      * to link to eventual reservations that have been cancled by the user
      * @return HasMany<Booking, User>
      */
-    public function bookings_cancelled() : HasMany {
+    public function bookingsCancelled() : HasMany {
         return $this->hasMany(Booking::class, 'canceled_by');
+    }
+
+    /**
+     * I think the name of the function speaks for itself
+     * @return HasMany<BookingLog, User>
+     */
+    public function bookingLogsThatTheUserIsTheAuthorOf() : HasMany {
+        return $this->hasMany(BookingLog::class, 'actor_id');
     }
 
     /**

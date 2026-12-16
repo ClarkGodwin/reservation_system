@@ -36,6 +36,15 @@ class BookingLog extends Model
     }
 
     /**
+     * to link to the user responsible from the modification of the Booking class element with the id , booking_id
+     *
+     * @return BelongsTo<User, BookingLog>
+     */
+    public function actor() : BelongsTo {
+        return $this->belongsTo(User::class, 'actor_id');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
