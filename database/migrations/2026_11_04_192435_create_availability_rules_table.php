@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('availability_rules', function (Blueprint $table) {
             $table->id();
-            $table->foreign('vendor_id')->on('id')->references('users')->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
+            $table->foreignId('vendor_id')->on('id')->references('users')->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->string('weekdays', 15)->nullable(false);
             $table->dateTime('start_time')->nullable(false);
             $table->dateTime('end_time')->nullable(false);

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Enums\Enums;
+namespace App\Enums;
 
 enum BookingStatusEnum : string //any modification here has to match the enum declaration in booking.ts bookingStatusEnum export
 {

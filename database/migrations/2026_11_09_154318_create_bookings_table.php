@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\Enums\BookingStatusEnum;
+use App\Enums\BookingStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->foreign('customer_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->foreignId('customer_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
             $table->foreignId('service_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->smallInteger('day')->nullable(false);
             $table->dateTime('start_time')->nullable(false);
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->timestamp('confirmation_email_sent_at');
             $table->timestamp('reminder_email_sent_at');
             $table->timestamp('cancelled_at');
-            $table->foreign('cancelled_by')->on('id')->references('users')->cascadeOnDelete();
+            $table->foreignId('cancelled_by')->on('id')->references('users')->cascadeOnDelete();
             $table->string('cancellation_reason');
             $table->timestamps();
         });
