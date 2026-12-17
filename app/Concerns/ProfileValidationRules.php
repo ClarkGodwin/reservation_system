@@ -2,6 +2,7 @@
 
 namespace App\Concerns;
 
+use App\Enums\UserRoleEnum;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
@@ -19,6 +20,7 @@ trait ProfileValidationRules
         return [
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+            'role' => $this->roleRules(),
         ];
     }
 
@@ -47,6 +49,23 @@ trait ProfileValidationRules
             $userId === null
                 ? Rule::unique(User::class)
                 : Rule::unique(User::class)->ignore($userId),
+        ];
+    }
+
+    /**
+     * Get the validation rules used to validate user roles.
+     * A user can't be created with the admin role, the role has to be changed by the owner of the website or an already existing admin user
+     *
+     * @return array<string|\Illuminate\Validation\Rules\In>
+     */
+    protected function roleRules(): array
+    {
+        return [
+            'required',
+            Rule::in([
+                UserRoleEnum::Client->value,
+                UserRoleEnum::Vendor->value,
+            ]),
         ];
     }
 }
