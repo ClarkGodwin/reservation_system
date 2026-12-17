@@ -61,8 +61,8 @@ const userRoles = Object.values(UserRoleEnum).filter(
             <div class="grid gap-2">
                 <Label for="email">Account role</Label>
 
-                <Select name="role" required>
-                    <SelectTrigger id="role" class="w-full">
+                <Select name="role">
+                    <SelectTrigger id="role" aria-required="true" class="w-full">
                         <SelectValue placeholder="Select the role of your account" />
                     </SelectTrigger>
                     <SelectContent>
