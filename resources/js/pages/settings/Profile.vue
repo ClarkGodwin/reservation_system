@@ -76,6 +76,19 @@ const user = computed(() => page.props.auth.user);
             </div>
 
             <div class="grid gap-2">
+                <Label for="role">Role</Label>
+                <Input
+                    id="role"
+                    type="text"
+                    :model-value="user.role"
+                    class="mt-1 block w-full"
+                    name="role"
+                    :default-value="user.email"
+                    readonly
+                />
+            </div>
+
+            <div class="grid gap-2">
                 <Label for="avatar">Avatar</Label>
 
                 <ImageCropperInput name="avatar" id="avatar"/>
