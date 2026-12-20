@@ -80,7 +80,7 @@ const user = computed(() => page.props.auth.user);
 
                 <ImageCropperInput name="avatar" id="avatar"/>
 
-                <div class="w-[50px]">
+                <div class="w-12.5">
                     <img v-if="user.avatar" :src="user.avatar" alt=""
                     class="rounded-lg"
                     >
