@@ -1,5 +1,14 @@
 <!-- ImageCropInput.vue -->
 <script setup lang="ts">
+
+/**
+ * This component uses the vue version of the Advanced Cropper tool whose documentation is available on https://advanced-cropper.github.io/vue-advanced-cropper/
+ *
+ * As the name suggest it, it helps upload an image, crop it and then save the cropped part
+ * This file is sufficient to start using it since the input is already there
+ *
+ */
+
 import { ref, onBeforeUnmount, computed } from 'vue'
 import { Cropper } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
