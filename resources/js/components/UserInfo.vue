@@ -30,6 +30,7 @@ const showAvatar = computed(
         </AvatarFallback> -->
         <img v-if="user.avatar" :src="user.avatar" :alt="getInitials(user.name)">
         <img v-else :src="DEFAULT_AVATAR" :alt="getInitials(user.name)">
+
     </Avatar>
 
     <div class="grid flex-1 text-left text-sm leading-tight">
