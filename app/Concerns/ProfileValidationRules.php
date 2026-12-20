@@ -21,6 +21,7 @@ trait ProfileValidationRules
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
             'role' => $this->roleRules(),
+            'avatar' => $this->avatarRules(),
         ];
     }
 
@@ -67,5 +68,14 @@ trait ProfileValidationRules
                 UserRoleEnum::Vendor->value,
             ]),
         ];
+    }
+
+    /**
+     * Get the validation rules used to validate user avatars.
+     * @return array<int, ValidationRule|array<mixed>|string>
+     */
+    protected function avatarRules(): array
+    {
+        return ['image', 'mimes:jpeg,png,jpg,webp', 'max:2048'];
     }
 }
