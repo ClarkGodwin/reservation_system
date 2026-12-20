@@ -11,6 +11,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
+import ImageCropperInput from '../components/ImageCropperInput.vue';
+import { DEFAULT_AVATAR } from '@/types/constants';
 
 defineOptions({
     layout: {
@@ -71,6 +73,24 @@ const user = computed(() => page.props.auth.user);
                     placeholder="Email address"
                 />
                 <InputError class="mt-2" :message="errors.email" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="avatar">Avatar</Label>
+
+                <ImageCropperInput name="avatar" id="avatar"/>
+
+                <div class="w-[50px]">
+                    <img v-if="user.avatar" :src="user.avatar" alt=""
+                    class="rounded-lg"
+                    >
+
+                    <img v-else :src="DEFAULT_AVATAR" alt="default"
+                    class="rounded-lg"
+                    >
+                </div>
+
+                <InputError class="mt-2" :message="errors.avatar" />
             </div>
 
             <div v-if="page.props.mustVerifyEmail && !user.email_verified_at">
