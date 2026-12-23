@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Service\StoreServiceRequest;
 use App\Http\Requests\Service\UpdateServiceRequest;
 use App\Models\Service;
+use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 
 class ServiceController extends Controller
 {
@@ -13,7 +15,22 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        //
+        $services = Service::orderBy('updated_at', 'desc')
+            ->select([
+                'id',
+                'name',
+                'description',
+                'duration_minutes',
+                'price_per_duration',
+                'created_at',
+                'updated_at',
+            ])
+            ->where('vendor_id', Auth::id())
+            ->paginate(30)
+            ->onEachSide(1)
+            ->withQueryString();
+
+        return Inertia::render('services/Index', compact('services'));
     }
 
     /**
