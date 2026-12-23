@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { UserRoleEnum, type NavItem } from '@/types';
-import { index } from '@/actions/App/Http/Controllers/ServiceController';
+import { index } from '@/routes/service';
 
 const mainNavItems: NavItem[] = [
     {

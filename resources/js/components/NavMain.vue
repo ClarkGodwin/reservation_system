@@ -42,6 +42,7 @@ const canTheUserSeeTheNavItemLink = (item: NavItem): boolean  => {
                     as-child
                     :is-active="isCurrentUrl(item.href)"
                     :tooltip="item.title"
+                    v-if="canTheUserSeeTheNavItemLink(item)"
                 >
                     <Link :href="item.href">
                         <component :is="item.icon" />
