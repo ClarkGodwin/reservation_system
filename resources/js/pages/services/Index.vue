@@ -31,12 +31,12 @@ const props = defineProps<{
 
     <section class="min-h-[90%]" v-if="services.data.length == 0">
         <div
-            class="w-fit mx-auto flex flex-col justify-center items-center gap-[10px] min-h-[90%] text-[16px]">
+            class="w-fit mx-auto flex flex-col justify-center items-center gap-no-service min-h-[90%] text-no-service">
             <div>
                 It seems like you've never created a service
             </div>
             <Link href="create()">
-                <Button class="w-fit hover:cursor-pointer text-[16px]">
+                <Button class="w-fit hover:cursor-pointer text-no-service text-surface-100 dark:text-dark-surface-100">
                     Create a service
                 </Button>
             </Link>
