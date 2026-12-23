@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { Button } from '@/components/ui/button';
 import { index } from '@/routes/service';
 import { User } from '@/types';
-import { Head } from '@inertiajs/vue3';
+import { ServicesPaginated } from '@/types/service';
+import { Head, Link } from '@inertiajs/vue3';
 
 defineOptions({
     layout: {
@@ -16,8 +18,9 @@ defineOptions({
 
 const props = defineProps<{
     auth: {
-        user : User
+        user: User
     }
+    services: ServicesPaginated
 }>()
 
 </script>
@@ -25,4 +28,18 @@ const props = defineProps<{
 <template>
 
     <Head title="Services" />
+
+    <section class="min-h-[90%]" v-if="services.data.length == 0">
+        <div
+            class="w-fit mx-auto flex flex-col justify-center items-center gap-[10px] min-h-[90%] text-[16px]">
+            <div>
+                It seems like you've never created a service
+            </div>
+            <Link href="create()">
+                <Button class="w-fit hover:cursor-pointer text-[16px]">
+                    Create a service
+                </Button>
+            </Link>
+        </div>
+    </section>
 </template>
