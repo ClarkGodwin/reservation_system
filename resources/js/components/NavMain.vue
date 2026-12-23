@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     SidebarGroup,
     SidebarGroupLabel,
@@ -9,12 +9,28 @@ import {
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import type { NavItem } from '@/types';
+import { computed } from 'vue';
 
 defineProps<{
     items: NavItem[];
 }>();
 
 const { isCurrentUrl } = useCurrentUrl();
+
+const page = usePage()
+
+const user = computed(() => page.props.auth.user);
+
+const canTheUserSeeTheNavItemLink = (item: NavItem): boolean  => {
+    const allowedRoles = item.UserRolesAllowedToUseTheLink;
+
+    if (!allowedRoles) {
+        return true;
+    }
+
+    return allowedRoles.includes(user.value.role);
+}
+
 </script>
 
 <template>
