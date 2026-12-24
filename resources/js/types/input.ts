@@ -14,11 +14,9 @@ export type InputType = {
 
 export type TextareaType = {
     kind : 'TextareaType'
-    type :'textarea'
 }
 
 export type SelectType = {
     kind : 'SelectType'
-    type : 'select'
     options : string[]
 }
