@@ -22,8 +22,8 @@ class ServiceFactory extends Factory
             "vendor_id" => User::inRandomOrder('id')->first()->id,
             "name" => $this->faker->sentence(),
             "description" => $this->faker->paragraph(100),
-            "duration_minutes" => $this->faker->randomElement([15, 30 , 60, 90, 120]),
-            "price_per_duration" => $this->faker->numberBetween(1, 500),
+            "session_duration_minutes" => $this->faker->randomElement([15, 30 , 60, 90, 120]),
+            "price_per_session" => $this->faker->numberBetween(1, 500),
         ];
     }
 }
