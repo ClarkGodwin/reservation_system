@@ -3,7 +3,7 @@ import { InputItem } from '@/types/input';
 import { Form } from '@inertiajs/vue3';
 import Input from './Input.vue';
 import { RouteDefinition } from '@/wayfinder/index.js';
-import Button from './Button.vue';
+import Button from '@/components/ui/button/Button.vue';
 
 defineProps<{
     formTitle: string
