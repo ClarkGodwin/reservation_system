@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { UserRoleEnum, type NavItem } from '@/types';
-import { index } from '@/routes/service';
+import { create, index } from '@/routes/service';
 
 const mainNavItems: NavItem[] = [
     {
@@ -25,9 +25,13 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
     {
-        title: 'Service',
+        title: 'Services',
         href: index(),
         icon: BriefcaseBusiness,
+        activeUrls: [
+            index(),
+            create(),
+        ],
         UserRolesAllowedToUseTheLink: [UserRoleEnum.Vendor]
     },
 ];

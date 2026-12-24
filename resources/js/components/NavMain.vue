@@ -31,6 +31,17 @@ const canTheUserSeeTheNavItemLink = (item: NavItem): boolean  => {
     return allowedRoles.includes(user.value.role);
 }
 
+/**
+ * To keep the navItemLink active for the activeUrls elements that you can see in the definition  of the NavItem type
+ *
+ * @param item
+ */
+const isItemActive = (item: NavItem): boolean => {
+    const urlsToCheck = item.activeUrls ?? [item.href];
+
+    return urlsToCheck.some((url) => isCurrentUrl(url));
+};
+
 </script>
 
 <template>
@@ -40,7 +51,7 @@ const canTheUserSeeTheNavItemLink = (item: NavItem): boolean  => {
             <SidebarMenuItem v-for="item in items" :key="item.title">
                 <SidebarMenuButton
                     as-child
-                    :is-active="isCurrentUrl(item.href)"
+                    :is-active="isItemActive(item)"
                     :tooltip="item.title"
                     v-if="canTheUserSeeTheNavItemLink(item)"
                 >

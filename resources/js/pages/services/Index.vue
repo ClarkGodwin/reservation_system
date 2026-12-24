@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
-import { index } from '@/routes/service';
+import { create, index } from '@/routes/service';
 import { User } from '@/types';
 import { ServicesPaginated } from '@/types/service';
 import { Head, Link } from '@inertiajs/vue3';
@@ -35,7 +35,7 @@ const props = defineProps<{
             <div>
                 It seems like you've never created a service
             </div>
-            <Link href="create()">
+            <Link :href="create()">
                 <Button class="w-fit hover:cursor-pointer text-no-service text-surface-100 dark:text-dark-surface-100">
                     Create a service
                 </Button>

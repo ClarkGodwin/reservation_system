@@ -12,5 +12,6 @@ export type NavItem = {
     href: NonNullable<InertiaLinkProps['href']>;
     icon?: LucideIcon;
     isActive?: boolean;
+    activeUrls?: NonNullable<InertiaLinkProps['href']>[]; //The urls that keep the navItem active
     UserRolesAllowedToUseTheLink?: UserRoleEnum[]
 };
