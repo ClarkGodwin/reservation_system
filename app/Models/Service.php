@@ -16,8 +16,8 @@ use Illuminate\Support\Carbon;
  * @property int $vendor_id
  * @property string $name
  * @property string $description
- * @property int $duration_minutes
- * @property int $price_per_duration
+ * @property int $session_duration_minutes
+ * @property int $price_per_session
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
