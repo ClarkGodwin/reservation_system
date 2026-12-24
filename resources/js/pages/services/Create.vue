@@ -25,13 +25,47 @@ const props = defineProps<{
 const items : InputItem[] = [
     {
         id: 1,
-        label: 'test',
+        label: 'Name',
         type: {
             kind: 'InputType',
             type: 'text',
         },
-        name: 'type'
-    }
+        name: 'name',
+        required: true
+    },
+
+    {
+        id: 2,
+        label: 'Description',
+        type: {
+            kind: 'TextareaType',
+            type: 'textarea',
+        },
+        name: 'description',
+        required: true,
+    },
+
+    {
+        id: 3,
+        label: 'Duration per session (in minutes)',
+        type: {
+            kind: 'InputType',
+            type: 'number',
+        },
+        name: 'durationMinute',
+        required: true,
+    },
+
+    {
+        id: 4,
+        label: 'Price per session',
+        type: {
+            kind: 'InputType',
+            type: 'number'
+        },
+        name: 'pricePerSession',
+        required: true,
+    },
 ]
 
 </script>
