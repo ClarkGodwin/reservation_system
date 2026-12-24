@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('vendor_id')->on('id')->references('users')->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->string('name')->nullable(false);
-            $table->text('description')->nullable(true);
-            $table->tinyInteger('duration_minutes')->nullable(false);
-            $table->smallInteger('price_per_duration')->nullable(false);
+            $table->text('description')->nullable(false);
+            $table->tinyInteger('session_duration_minutes')->nullable(false);
+            $table->smallInteger('price_per_session')->nullable(false);
             $table->timestamps();
         });
     }
