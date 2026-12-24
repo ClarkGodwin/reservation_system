@@ -72,5 +72,5 @@ const items : InputItem[] = [
 
 <template>
     <Head title="Create a service"/>
-    <Form formTitle="Create an article" :action="store()" :input-items="items"/>
+    <Form formTitle="Create a service" :action="store()" :input-items="items" submit-text="Create"/>
 </template>
