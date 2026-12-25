@@ -23,7 +23,10 @@ defineProps<{
 
 <template>
     <Label v-if="!(inputItem.type.kind == 'InputType' && inputItem.type.type == 'hidden')" :for="inputItem.name" class="mb-1">{{ inputItem.label }}</Label>
+
     <Input v-if="inputItem.type.kind == 'InputType'" :type="inputItem.type.type" :name="inputItem.name" :required="inputItem.required" :model-value="inputItem.value"/>
+
+    <Input v-else-if="inputItem.type.kind == 'InputNumberType'" type="number" :name="inputItem.name" :required="inputItem.required" :model-value="inputItem.value" :max="inputItem.type.max" :min="inputItem.type.min"/>
 
 
     <Select v-else-if="inputItem.type.kind == 'SelectType'" :name="inputItem.name"  :required="inputItem.required" class="w-full h-full absolute inset-0" :model-value="inputItem.value">

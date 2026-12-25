@@ -48,8 +48,9 @@ const items : InputItem[] = [
         id: 3,
         label: 'Duration per session (in minutes)',
         type: {
-            kind: 'InputType',
-            type: 'number',
+            kind: 'InputNumberType',
+            min: 5,
+            max: 240,
         },
         name: 'durationMinute',
         required: true,
