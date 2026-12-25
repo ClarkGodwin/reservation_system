@@ -1,7 +1,7 @@
 export type InputItem = {
     id : number
     label? : string
-    type : InputType | TextareaType | SelectType
+    type : InputType | InputNumberType | TextareaType | SelectType
     name : string
     value? : string | number
     required? : boolean
@@ -10,6 +10,11 @@ export type InputItem = {
 export type InputType = {
     kind : 'InputType'
     type : 'text' | 'email' | 'password' | 'hidden' | 'number'
+}
+export type InputNumberType = {
+    kind : 'InputNumberType'
+    max? : number
+    min? : number
 }
 
 export type TextareaType = {
