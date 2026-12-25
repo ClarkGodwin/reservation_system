@@ -44,16 +44,4 @@ class BookingLog extends Model
         return $this->belongsTo(User::class, 'actor_id');
     }
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'from_status' => BookingStatusEnum::class,
-            'to_status' => BookingStatusEnum::class,
-        ];
-    }
 }

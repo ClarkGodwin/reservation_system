@@ -69,16 +69,4 @@ class Booking extends Model
     public function bookingLogs() : HasMany {
         return $this->hasMany(BookingLog::class);
     }
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'status' => BookingStatusEnum::class,
-        ];
-    }
 }
