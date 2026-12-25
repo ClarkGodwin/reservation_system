@@ -46,7 +46,11 @@ class ServiceController extends Controller
      */
     public function store(StoreServiceRequest $request)
     {
-        dd('dsöd');
+        Auth::user()->services()->create($request->validated());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Service created')]);
+
+        return redirect()->route('service.index');
     }
 
     /**

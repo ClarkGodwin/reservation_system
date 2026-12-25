@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('customer_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->foreignId('customer_id')->references('id')->on('users')->cascadeOnDelete()->nullable(false);
             $table->foreignId('service_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->smallInteger('day')->nullable(false);
             $table->dateTime('start_time')->nullable(false);
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->timestamp('confirmation_email_sent_at');
             $table->timestamp('reminder_email_sent_at');
             $table->timestamp('cancelled_at');
-            $table->foreignId('cancelled_by')->on('id')->references('users')->cascadeOnDelete();
+            $table->foreignId('cancelled_by')->references('id')->on('users')->cascadeOnDelete();
             $table->string('cancellation_reason');
             $table->timestamps();
         });

@@ -42,4 +42,8 @@ const props = defineProps<{
             </Link>
         </div>
     </section>
+
+    <section v-else>
+        {{ services.data.length }}
+    </section>
 </template>

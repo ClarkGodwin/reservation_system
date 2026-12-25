@@ -21,7 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['vendor_id', 'name', 'description', 'duration_minutes', 'price_per_duration'])]
+#[Fillable(['vendor_id', 'name', 'description', 'session_duration_minutes', 'price_per_session'])]
 class Service extends Model
 {
     /** @use HasFactory<\Database\Factories\ServiceFactory> */

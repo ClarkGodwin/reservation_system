@@ -7,8 +7,8 @@ export type Service = {
     vendor_id: number;
     name: string;
     description: string;
-    duration_minutes: number;
-    price_per_duration: number;
+    session_duration_minutes: number;
+    price_per_session: number;
     created_at: string;
     updated_at: string;
 };

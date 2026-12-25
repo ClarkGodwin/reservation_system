@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('booking_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate()->nullable(false);
             $table->string('from_status')->nullable(false);
             $table->string('to_status')->nullable(false);
-            $table->foreignId('actor_id')->on('id')->references('users')->cascadeOnDelete()->nullable(false);
+            $table->foreignId('actor_id')->references('id')->on('users')->cascadeOnDelete()->nullable(false);
             $table->string('note')->nullable(true);
             $table->timestamps();
         });

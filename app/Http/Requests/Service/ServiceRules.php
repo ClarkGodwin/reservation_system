@@ -31,9 +31,9 @@ class ServiceRules
                 'multiple_of:5'
             ],
 
-            "price_per_duration" => [
+            "price_per_session" => [
                 'required',
-                'integer',
+                'decimal:0,2',
                 'min:0.1',
             ],
         ];
