@@ -5,6 +5,7 @@ export type InputItem = {
     name : string
     value? : string | number
     required? : boolean
+    autocomplete? : 'on' | 'off'
 }
 
 export type InputType = {

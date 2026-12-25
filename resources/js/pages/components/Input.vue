@@ -24,12 +24,12 @@ defineProps<{
 <template>
     <Label v-if="!(inputItem.type.kind == 'InputType' && inputItem.type.type == 'hidden')" :for="inputItem.name" class="mb-1">{{ inputItem.label }}</Label>
 
-    <Input v-if="inputItem.type.kind == 'InputType'" :type="inputItem.type.type" :name="inputItem.name" :required="inputItem.required" :model-value="inputItem.value"/>
+    <Input v-if="inputItem.type.kind == 'InputType'" :type="inputItem.type.type" :name="inputItem.name" :id="inputItem.name" :required="inputItem.required" :model-value="inputItem.value" :autocomplete="inputItem.autocomplete ? inputItem.autocomplete : 'off'"/>
 
-    <Input v-else-if="inputItem.type.kind == 'InputNumberType'" type="number" :name="inputItem.name" :required="inputItem.required" :model-value="inputItem.value" :max="inputItem.type.max" :min="inputItem.type.min" step="any"/>
+    <Input v-else-if="inputItem.type.kind == 'InputNumberType'" type="number" :name="inputItem.name" :id="inputItem.name" :required="inputItem.required" :model-value="inputItem.value" :max="inputItem.type.max" :min="inputItem.type.min" step="any" :autocomplete="inputItem.autocomplete ? inputItem.autocomplete : 'off'"/>
 
 
-    <Select v-else-if="inputItem.type.kind == 'SelectType'" :name="inputItem.name"  :required="inputItem.required" class="w-full h-full absolute inset-0" :model-value="inputItem.value">
+    <Select v-else-if="inputItem.type.kind == 'SelectType'" :name="inputItem.name" :id="inputItem.name"  :required="inputItem.required" class="w-full h-full absolute inset-0" :model-value="inputItem.value" :autocomplete="inputItem.autocomplete ? inputItem.autocomplete : 'off'">
         <SelectTrigger class="w-full">
             <SelectValue />
         </SelectTrigger>
@@ -42,7 +42,7 @@ defineProps<{
         </SelectContent>
     </Select>
 
-    <Textarea v-else :name="inputItem.name" :required="inputItem.required" :model-value="inputItem.value"/>
+    <Textarea v-else :name="inputItem.name" :id="inputItem.name" :required="inputItem.required" :model-value="inputItem.value" :autocomplete="inputItem.autocomplete ? inputItem.autocomplete : 'off'"/>
 
     <div v-if="error" class="text-red-500">{{ error }}</div>
 

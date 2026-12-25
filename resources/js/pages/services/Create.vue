@@ -31,7 +31,7 @@ const items : InputItem[] = [
             type: 'text',
         },
         name: 'name',
-        required: true
+        required: true,
     },
 
     {
@@ -52,7 +52,7 @@ const items : InputItem[] = [
             min: 5,
             max: 240,
         },
-        name: 'session_duration_minute',
+        name: 'session_duration_minutes',
         required: true,
     },
 
