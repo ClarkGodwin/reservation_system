@@ -19,16 +19,16 @@ defineProps<{
     :action="action"
     method="post"
     #default="{ errors: formErrors }"
-    class="flex flex-col justify-center gap-[25px] min-h-[70%] w-[700px] mx-auto relative">
-        <h2 class="text-center font-bold text-[25px] text-dark-surface-300 dark:text-surface-200">
+    class="flex flex-col justify-center gap-6.25 min-h-[70%] w-form mx-auto relative">
+        <h2 class="text-center font-bold text-form-h2 text-dark-surface-300 dark:text-surface-200">
             {{ formTitle }}
         </h2>
 
-        <div v-for="inputItem in inputItems" :key="inputItem.id" :class="{'hidden' : inputItem.type.type == 'hidden'}">
+        <div v-for="inputItem in inputItems" :key="inputItem.id" :class="{'hidden' : inputItem.type.kind == 'InputType' && inputItem.type.type == 'hidden'}">
             <Input :inputItem="inputItem"
             :error="formErrors[inputItem.name]" />
         </div>
 
-        <Button type="submit">{{ submitText ? submitText : 'Submit' }}</Button>
+        <Button type="submit" class="font-bold cursor-pointer">{{ submitText ? submitText : 'Submit' }}</Button>
     </Form>
 </template>

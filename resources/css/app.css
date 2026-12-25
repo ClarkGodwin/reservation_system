@@ -54,6 +54,10 @@
     --gap-no-service: clamp(0.375rem,0.301rem + 0.37vw,0.625rem);
     --text-no-service: clamp(0.813rem, 0.757rem + 0.278vw, 1rem);
 
+    /*for the form component */
+    --width-form: clamp(17.5rem, 11.574rem + 29.63vw, 37.5rem);
+    --text-form-h2: clamp(1.188rem,1.076rem + 0.556vw,1.563rem);
+
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);

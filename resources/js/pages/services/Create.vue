@@ -39,7 +39,6 @@ const items : InputItem[] = [
         label: 'Description',
         type: {
             kind: 'TextareaType',
-            type: 'textarea',
         },
         name: 'description',
         required: true,

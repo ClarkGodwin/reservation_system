@@ -22,7 +22,7 @@ defineProps<{
 </script>
 
 <template>
-    <Label v-if="inputItem.type.type != 'hidden'" :for="inputItem.name" class="mb-1">{{ inputItem.label }}</Label>
+    <Label v-if="!(inputItem.type.kind == 'InputType' && inputItem.type.type == 'hidden')" :for="inputItem.name" class="mb-1">{{ inputItem.label }}</Label>
     <Input v-if="inputItem.type.kind == 'InputType'" :type="inputItem.type.type" :name="inputItem.name" :required="inputItem.required" :model-value="inputItem.value"/>
 
 
