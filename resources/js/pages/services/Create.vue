@@ -52,7 +52,7 @@ const items : InputItem[] = [
             min: 5,
             max: 240,
         },
-        name: 'durationMinute',
+        name: 'session_duration_minute',
         required: true,
     },
 
@@ -60,10 +60,10 @@ const items : InputItem[] = [
         id: 4,
         label: 'Price per session',
         type: {
-            kind: 'InputType',
-            type: 'number'
+            kind: 'InputNumberType',
+            min: 0.1,
         },
-        name: 'pricePerSession',
+        name: 'price_per_session',
         required: true,
     },
 ]

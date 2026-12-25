@@ -9,6 +9,33 @@ class ServiceRules
     public static function get(): array
     {
         $rules = [
+            "name" => [
+                "required",
+                "string",
+                "min:5",
+                "max:50",
+            ],
+
+            "description" => [
+                "required",
+                "string",
+                "min:20",
+                "max:500",
+            ],
+
+            "session_duration_minutes" => [
+                'required',
+                'integer',
+                'min:5',
+                'max:240',
+                'multiple_of:5'
+            ],
+
+            "price_per_duration" => [
+                'required',
+                'integer',
+                'min:0.1',
+            ],
         ];
 
         return $rules;
