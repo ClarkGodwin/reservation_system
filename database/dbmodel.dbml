@@ -77,3 +77,7 @@ Table Booking_Log {
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
+
+Table Reviews {
+
+}
