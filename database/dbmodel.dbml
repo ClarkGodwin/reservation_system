@@ -57,7 +57,7 @@ Table Booking {
     start_time datetime [not null]
     end_time datetime [not null]
     status Booking_status [default: Booking_status.pending]
-    expires_at datetime // only if the status is pending
+    expired_at datetime // only if the status was pending till the day before the appointment and it's the system that'll fill this column if needed
     confirmation_email_sent_at datetime
     reminder_email_sent_at datetime
     cancelled_at datetime
