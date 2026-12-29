@@ -26,7 +26,12 @@ Table Services {
     description text [not null]
     session_duration_minutes smallint [not null]
     price_per_session smallint [not null]
+
+    /*
+    * If a service is made inactive, a client can't book it anymore but the overall rating of the vendor will keep the ratings of that service
+    */
     is_active tinyint(1) [not null, default: 1]
+
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }
