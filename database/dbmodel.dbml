@@ -31,6 +31,11 @@ Table Services {
     updated_at datetime [default: `now()`]
 }
 
+/*
+* It's in this table that the vendor will enter his weekly available hours
+*
+* If a service was booked at an available hour and the vendor can't make it to the appointment, he can still cancel it
+*/
 Table Availability_Rules {
     id int [primary key, increment]
     vendor_id int [ref: > Users.id, not null]
