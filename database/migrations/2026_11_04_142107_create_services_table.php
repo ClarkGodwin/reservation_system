@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name')->nullable(false);
             $table->text('description')->nullable(false);
             $table->tinyInteger('session_duration_minutes')->nullable(false);
+            $table->boolean('is_active')->default(true);
             $table->decimal('price_per_session')->nullable(false);
             $table->timestamps();
         });

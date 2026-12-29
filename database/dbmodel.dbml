@@ -18,6 +18,7 @@ Table Users {
     updated_at datetime [default: `now()`]
 }
 
+
 Table Services {
     id int [primary key, increment]
     vendor_id int [ref: > Users.id, not null]
@@ -25,6 +26,7 @@ Table Services {
     description text [not null]
     session_duration_minutes smallint [not null]
     price_per_session smallint [not null]
+    is_active tinyint(1) [not null, default: 1]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 }

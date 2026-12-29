@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $description
  * @property int $session_duration_minutes
  * @property int $price_per_session
+ * @property boolean $is_active
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -47,4 +48,15 @@ class Service extends Model
         return $this->hasMany(Booking::class);
     }
 
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
 }

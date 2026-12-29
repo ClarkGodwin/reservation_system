@@ -8,13 +8,13 @@
             <header class="flex items-center justify-between gap-2">
                 <h2 class="truncate text-sm font-semibold">Haircut</h2>
                 <span class="shrink-0 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700">
-                    Active
+                    45 min
                 </span>
             </header>
 
             <p class="flex items-baseline gap-1">
                 <strong class="text-2xl font-bold">€30</strong>
-                <span class="text-xs text-zinc-600">/ 45 min</span>
+                <!-- <span class="text-xs text-zinc-600">/ 45 min</span> -->
             </p>
 
             <p class="text-xs text-zinc-600">12 bookings this week</p>

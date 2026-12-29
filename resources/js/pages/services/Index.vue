@@ -4,6 +4,7 @@ import { create, index } from '@/routes/service';
 import { User } from '@/types';
 import { ServicesPaginated } from '@/types/service';
 import { Head, Link } from '@inertiajs/vue3';
+import ServiceCard from '../components/ServiceCard.vue';
 
 defineOptions({
     layout: {
@@ -30,8 +31,7 @@ const props = defineProps<{
     <Head title="Services" />
 
     <section class="min-h-[90%]" v-if="services.data.length == 0">
-        <div
-            class="w-fit mx-auto flex flex-col justify-center items-center gap-no-service min-h-[90%] text-no-service">
+        <div class="w-fit mx-auto flex flex-col justify-center items-center gap-no-service min-h-[90%] text-no-service">
             <div>
                 It seems like you've never created a service
             </div>
@@ -44,6 +44,7 @@ const props = defineProps<{
     </section>
 
     <section v-else>
-        {{ services.data.length }}
+        <!-- {{ services.data.length }} -->
+        <ServiceCard />
     </section>
 </template>
