@@ -111,3 +111,6 @@ Table Reviews {
         (client_id, service_id) [unique]
     }
 }
+Table Ratings {
+}
+
