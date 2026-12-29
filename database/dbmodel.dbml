@@ -68,7 +68,10 @@ Table Booking {
 }
 
 /*
-* This table is designed to keep in track
+* This table is designed to keep in track the variations of the status of a Booking line
+*
+* The actor_id column keeps in track who made the change
+* It can be a user(either client or vendor; in that case, actor_id will contain his id) or the system(if expired; in that case, actor_id will be null)
 */
 Table Booking_Log {
     id int [primary key, increment]
