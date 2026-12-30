@@ -13,7 +13,7 @@ use Illuminate\Support\Carbon;
  * Any modification here has to match the typescript's Booking exported type in booking.ts file
  *
  * @property int $id
- * @property int $customer_id
+ * @property int $client_id
  * @property int $service_id
  * @property int $day
  * @property Carbon $start_time
@@ -42,8 +42,8 @@ class Booking extends Model
      *
      * @return BelongsTo<User, Booking>
      */
-    public function customer() : BelongsTo {
-        return $this->belongsTo(User::class, 'customer_id');
+    public function client() : BelongsTo {
+        return $this->belongsTo(User::class, 'client_id');
     }
 
     /**

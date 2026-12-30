@@ -21,7 +21,7 @@ class BookingFactory extends Factory
     public function definition(): array
     {
         return [
-            'customer_id' => User::inRandomOrder('id')->first()->id,
+            'client_id' => User::inRandomOrder('id')->first()->id,
 
             'service_id' => Service::inRandomOrder('id')->first()->id,
 

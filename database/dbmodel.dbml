@@ -61,7 +61,7 @@ Enum Booking_status {
 
 Table Booking {
     id int [primary key, increment]
-    customer_id int [ref: > Users.id, not null]
+    client_id int [ref: > Users.id, not null]
     service_id int [ref: > Services.id, not null]
     day smallint [not null]
     start_time datetime [not null]

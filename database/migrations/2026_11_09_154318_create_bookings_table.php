@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('customer_id')->references('id')->on('users')->cascadeOnDelete()->nullable(false);
+            $table->foreignId('client_id')->references('id')->on('users')->cascadeOnDelete()->nullable(false);
             $table->foreignId('service_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete()->nullable(false);
             $table->smallInteger('day')->nullable(false);
             $table->dateTime('start_time')->nullable(false);

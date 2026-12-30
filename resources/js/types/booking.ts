@@ -3,7 +3,7 @@
  */
 export type Booking = {
     id : number;
-    customer_id : number;
+    client_id : number;
     service_id : number;
     day : number;
     start_time : string;
