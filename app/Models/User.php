@@ -97,6 +97,17 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * This is the function describing the relationship between the Rating and the User model
+     *
+     * check the .dbml file for more details about this table
+     *
+     * @return HasMany<Rating, User>
+     */
+    public function ratings() : HasMany {
+        return $this->hasMany(Rating::class, 'author_id');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

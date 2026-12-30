@@ -25,4 +25,16 @@ class Rating extends Model
 {
     /** @use HasFactory<\Database\Factories\RatingFactory> */
     use HasFactory;
+
+    /**
+     * This is the function describing the relationship between the Rating and the User model
+     *
+     * check the .dbml file for more details about this table
+     *
+     * @return BelongsTo<User, Rating>
+     */
+    public function author() : BelongsTo {
+        return $this->belongsTo(User::class, 'author_id');
+    }
+
 }
