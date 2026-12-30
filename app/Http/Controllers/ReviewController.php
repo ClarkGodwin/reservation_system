@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Review\Requests\StoreReviewRequest;
-use App\Http\Review\Requests\UpdateReviewRequest;
+use App\Http\Requests\Review\StoreReviewRequest;
+use App\Http\Requests\Review\UpdateReviewRequest;
 use App\Models\Review;
 
 class ReviewController extends Controller

@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Http\Review\Requests;
+namespace App\Http\Requests\Review;
 
-use App\Http\Requests\ReviewRules\ReviewRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 

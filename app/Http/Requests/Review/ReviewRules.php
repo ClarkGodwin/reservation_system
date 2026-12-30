@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\ReviewRules;
+namespace App\Http\Requests\Review;
 
 use Illuminate\Validation\Rule;
 

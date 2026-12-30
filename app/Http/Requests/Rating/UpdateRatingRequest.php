@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Rating;
 
-use App\Http\Requests\RatingRules\RatingRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
