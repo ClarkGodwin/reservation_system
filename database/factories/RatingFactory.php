@@ -21,7 +21,7 @@ class RatingFactory extends Factory
     public function definition(): array
     {
         return [
-            'client_id' => User::query()
+            'author_id' => User::query()
                 ->where('role', UserRoleEnum::Client->value)
                 ->inRandomOrder()
                 ->firstOrFail()
