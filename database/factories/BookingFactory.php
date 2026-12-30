@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Enums\Enums\BookingStatusEnum;
+use App\Enums\BookingStatusEnum;
 use App\Models\Booking;
 use App\Models\Service;
 use App\Models\User;
