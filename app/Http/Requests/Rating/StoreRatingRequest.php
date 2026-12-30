@@ -2,6 +2,7 @@
 
 namespace App\Http\Rating\Requests;
 
+use App\Http\Requests\RatingRules\RatingRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,8 +23,6 @@ class StoreRatingRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return RatingRules::get();
     }
 }
