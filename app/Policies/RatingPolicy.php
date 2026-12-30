@@ -2,7 +2,10 @@
 
 namespace App\Policies;
 
+use App\Enums\BookingStatusEnum;
+use App\Enums\UserRoleEnum;
 use App\Models\Rating;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
@@ -27,9 +30,13 @@ class RatingPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user, Service $service): bool
     {
-        return false;
+        return $user->role == UserRoleEnum::Client->value
+            && $user->bookings()
+                ->where('service_id', $service->id)
+                ->where('status', BookingStatusEnum::Completed->value)
+                ->exists();
     }
 
     /**
@@ -37,7 +44,7 @@ class RatingPolicy
      */
     public function update(User $user, Rating $rating): bool
     {
-        return false;
+        return $rating->author_id == $user->id;
     }
 
     /**
@@ -45,7 +52,7 @@ class RatingPolicy
      */
     public function delete(User $user, Rating $rating): bool
     {
-        return false;
+        return $rating->author_id == $user->id || $user->role == UserRoleEnum::Admin->value;
     }
 
     /**
