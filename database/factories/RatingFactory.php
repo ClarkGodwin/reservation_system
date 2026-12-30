@@ -2,7 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRoleEnum;
 use App\Models\Rating;
+use App\Models\Service;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +21,14 @@ class RatingFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'client_id' => User::query()
+                ->where('role', UserRoleEnum::Client->value)
+                ->inRandomOrder()
+                ->firstOrFail()
+                ->id,
+
+            'service_id' => Service::inRandomOrder()->firstOrFail()->id,
+            'note' => $this->faker->numberBetween(1, 5),
         ];
     }
 }
