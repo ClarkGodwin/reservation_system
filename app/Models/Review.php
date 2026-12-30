@@ -13,16 +13,18 @@ use Illuminate\Support\Carbon;
  * Any modification here has to match the typescript's Service exported type in service.ts file
  *
  * @property int $id
- * @property int $client_id
+ * @property int $author_id
  * @property int $service_id
  * @property string $note
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['client_id', 'service_id', 'note'])]
+#[Fillable(['author_id', 'service_id', 'note'])]
 
 class Review extends Model
 {
     /** @use HasFactory<\Database\Factories\ReviewFactory> */
     use HasFactory;
+
+
 }
