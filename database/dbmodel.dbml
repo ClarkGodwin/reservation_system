@@ -98,6 +98,7 @@ Table Booking_Log {
 * This table is designed to contain reviews by a client on a service he/she experienced (with a Booking with the status completed in the table)
 *
 * Only a client can publish a review and he has to have completed the service he want to leave a review of
+* Plus, the client can leave only one review per service but he can modify it
 */
 Table Reviews {
     id int [primary key, increment]
@@ -111,6 +112,17 @@ Table Reviews {
         (client_id, service_id) [unique]
     }
 }
+
 Table Ratings {
+    id int [primary key, increment]
+    client_id int [ref: > Users.id, not null]
+    service_id int [ref: > Services.id, not null]
+    note tinyint [not null]
+    created_at datetime [default: `now()`]
+    updated_at datetime [default: `now()`]
+
+    indexes {
+        (client_id, service_id) [unique]
+    }
 }
 
