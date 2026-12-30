@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Support\Carbon;
 
 /**
- * Any modification here has to match the typescript's Service exported type in service.ts file
+ * Any modification here has to match the typescript's Rating exported type in rating.ts file
  *
  * @property int $id
  * @property int $author_id
