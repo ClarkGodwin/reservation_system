@@ -113,6 +113,14 @@ Table Reviews {
     }
 }
 
+/*
+* This table is designed to contain ratings by a client on a service he/she experienced (with a Booking with the status completed in the table)
+*
+* Only a client can publish a rating and he has to have completed the service he want to leave a review of
+* Plus, the client can leave only one rating per service but he can modify it
+*
+* The note of the rating has to be a number between one and 5. It's a star based rating
+*/
 Table Ratings {
     id int [primary key, increment]
     client_id int [ref: > Users.id, not null]
