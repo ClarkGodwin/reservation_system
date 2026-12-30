@@ -102,14 +102,14 @@ Table Booking_Log {
 */
 Table Reviews {
     id int [primary key, increment]
-    client_id int [ref: > Users.id, not null]
+    author_id int [ref: > Users.id, not null]
     service_id int [ref: > Services.id, not null]
     note text [not null]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 
     indexes {
-        (client_id, service_id) [unique]
+        (author_id, service_id) [unique]
     }
 }
 
@@ -123,14 +123,14 @@ Table Reviews {
 */
 Table Ratings {
     id int [primary key, increment]
-    client_id int [ref: > Users.id, not null]
+    author_id int [ref: > Users.id, not null]
     service_id int [ref: > Services.id, not null]
     note tinyint [not null]
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
 
     indexes {
-        (client_id, service_id) [unique]
+        (author_id, service_id) [unique]
     }
 }
 

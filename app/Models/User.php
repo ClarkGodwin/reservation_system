@@ -86,6 +86,17 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * This is the function describing the relationship between the Review and the User model
+     *
+     * check the .dbml file for more details about this table
+     *
+     * @return HasMany<Review, User>
+     */
+    public function reviews() : HasMany {
+        return $this->hasMany(Review::class, 'author_id');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

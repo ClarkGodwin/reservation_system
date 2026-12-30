@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -26,5 +25,15 @@ class Review extends Model
     /** @use HasFactory<\Database\Factories\ReviewFactory> */
     use HasFactory;
 
+    /**
+     * This is the function describing the relationship between the Review and the User model
+     *
+     * check the .dbml file for more details about this table
+     *
+     * @return BelongsTo<User, Review>
+     */
+    public function author() : BelongsTo {
+        return $this->belongsTo(User::class, 'author_id');
+    }
 
 }
