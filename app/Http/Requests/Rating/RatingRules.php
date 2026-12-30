@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\RatingRules;
+namespace App\Http\Requests\Rating\RatingRules;
 
 use Illuminate\Validation\Rule;
 
