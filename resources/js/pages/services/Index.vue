@@ -42,7 +42,7 @@ console.log(props.services.data.length);
         </section>
 
         <section v-else>
-            <ServiceCard/>
+            <ServiceCard :services="services.data" :client="auth.user"/>
         </section>
     </template>
 
@@ -61,7 +61,6 @@ console.log(props.services.data.length);
         </section>
 
         <section v-else>
-            <ServiceCard />
         </section>
 
     </template>

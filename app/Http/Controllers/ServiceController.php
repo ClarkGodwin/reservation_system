@@ -19,15 +19,14 @@ class ServiceController extends Controller
         $query = Service::query();
 
         if (Auth::user()->role === UserRoleEnum::Client->value) {
-            $query->where('is_active', true);
+            $query->where('is_active', true)
+                ->with('creator:id,name,avatar');
             $rowsPerPage = 30;
-        }
-        elseif (Auth::user()->role === UserRoleEnum::Vendor->value) {
+        } elseif (Auth::user()->role === UserRoleEnum::Vendor->value) {
             $query->where('vendor_id', Auth::id());
             $rowsPerPage = 20;
-        }
-        else{
-            abort(403); //if other roles try to access this from the search bar
+        } else {
+            abort(403); // if other roles try to access the link from the search bar
         }
 
         $services = $query
