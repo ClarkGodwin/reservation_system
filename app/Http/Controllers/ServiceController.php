@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRoleEnum;
 use App\Http\Requests\Service\StoreServiceRequest;
 use App\Http\Requests\Service\UpdateServiceRequest;
 use App\Models\Service;
@@ -15,18 +16,23 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $services = Service::orderBy('updated_at', 'desc')
-            ->select([
-                'id',
-                'name',
-                'description',
-                'duration_minutes',
-                'price_per_duration',
-                'created_at',
-                'updated_at',
-            ])
-            ->where('vendor_id', Auth::id())
-            ->paginate(30)
+        $query = Service::query();
+
+        if (Auth::user()->role === UserRoleEnum::Client->value) {
+            $query->where('is_active', true);
+            $rowsPerPage = 30;
+        }
+        elseif (Auth::user()->role === UserRoleEnum::Vendor->value) {
+            $query->where('vendor_id', Auth::id());
+            $rowsPerPage = 20;
+        }
+        else{
+            abort(403); //if other roles try to access this from the search bar
+        }
+
+        $services = $query
+            ->orderByDesc('updated_at')
+            ->paginate($rowsPerPage)
             ->onEachSide(1)
             ->withQueryString();
 

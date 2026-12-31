@@ -32,7 +32,6 @@ const mainNavItems: NavItem[] = [
             index(),
             create(),
         ],
-        UserRolesAllowedToUseTheLink: [UserRoleEnum.Vendor]
     },
 ];
 
