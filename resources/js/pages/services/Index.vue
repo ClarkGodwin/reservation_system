@@ -41,7 +41,9 @@ console.log(props.services.data.length);
             </div>
         </section>
 
-        <section v-else></section>
+        <section v-else>
+            <ServiceCard/>
+        </section>
     </template>
 
     <template v-else-if="auth.user.role == UserRoleEnum.Vendor">
