@@ -59,6 +59,13 @@
     --text-form-h2: clamp(1.188rem,1.076rem + 0.556vw,1.563rem);
 
 
+    /*for the serviceCard component */
+    --width-service-card-grid: clamp(20rem,5.25rem + 73.75vw,93.75rem);
+    --spacing-service-card-grid-my: clamp(1.5rem,1.2rem + 1.5vw,3rem);
+    --width-service-card: clamp(16.875rem, 16.25rem + 3.125vw, 20rem);
+    --spacing-service-card-pb: clamp(0.938rem, 0.875rem + 0.313vw, 1.25rem);
+
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
