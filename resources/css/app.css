@@ -66,6 +66,12 @@
     --spacing-service-card-pb: clamp(0.938rem, 0.875rem + 0.313vw, 1.25rem);
 
 
+    /*for the listCard component */
+    --text-list-card: 15px;
+    --spacing-list-card: 16px;
+    --spacing-list-card-icons : 20px;
+
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
