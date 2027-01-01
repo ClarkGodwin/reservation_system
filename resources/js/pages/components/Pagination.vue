@@ -5,9 +5,7 @@ import { Link } from '@inertiajs/vue3';
 
 type PageLink = PaginationLinks[number];
 
-type CompactItem =
-    | { type: 'link'; link: PageLink }
-    | { type: 'ellipsis' };
+type CompactItem = { type: 'link'; link: PageLink };
 
 const props = defineProps<{
     paginationLinks: PaginationLinks
@@ -31,34 +29,21 @@ const compactPagination = computed<CompactItem[]>(() => {
         return [];
     }
 
-    const currentPage = pageLinks.find(({ link }) => link.active)?.page ?? 1;
-    const lastPage = Math.max(...pageLinks.map(({ page }) => page));
-
-    const wantedPages = new Set([
-        1, 2, 3,
-        currentPage - 1, currentPage, currentPage + 1,
-        lastPage,
-    ]);
-
-    const visiblePages = pageLinks.filter(({ page }) => wantedPages.has(page));
-    const result: CompactItem[] = [];
-
     const previousLink = links[0];
     const nextLink = links[links.length - 1];
+    const currentPageIndex = pageLinks.findIndex(({ link }) => link.active);
+    const startIndex = Math.max(
+        0,
+        Math.min(currentPageIndex - 1, pageLinks.length - 3),
+    );
+    const visiblePages = pageLinks.slice(startIndex, startIndex + 3);
+    const result: CompactItem[] = [];
 
     if (previousLink) {
         result.push({ type: 'link', link: previousLink });
     }
 
-    visiblePages.forEach((item, index) => {
-        const previousPage = visiblePages[index - 1];
-
-        if (previousPage && item.page - previousPage.page > 1) {
-            result.push({ type: 'ellipsis' });
-        }
-
-        result.push({ type: 'link', link: item.link });
-    });
+    visiblePages.forEach(({ link }) => result.push({ type: 'link', link }));
 
     if (nextLink) {
         result.push({ type: 'link', link: nextLink });
@@ -81,11 +66,9 @@ const compactPagination = computed<CompactItem[]>(() => {
     </div>
 
     <!-- Pagination réduite sur mobile -->
-    <div v-if="paginationLinks.length > 3" class="flex sm:hidden flex-wrap items-center justify-end gap-1 mt-4">
+    <div v-if="paginationLinks.length > 3" class="flex sm:hidden flex-nowrap items-center justify-center gap-1 mt-4">
         <template v-for="(item, index) in compactPagination" :key="index">
-            <span v-if="item.type === 'ellipsis'" class="px-1">…</span>
-
-            <Link v-else :href="item.link.url || '#'" :class="[
+            <Link :href="item.link.url || '#'" :class="[
                 item.link.active ? 'bg-dark-surface-200 dark:bg-surface-200 text-surface-200 dark:text-dark-surface-200' : 'text-gray-600 dark:text-white',
                 item.link.url ? '' : 'opacity-50 pointer-events-none',
             ]" class="px-2 py-1 text-[11px] rounded border">

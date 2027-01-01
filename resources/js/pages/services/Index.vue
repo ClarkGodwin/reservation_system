@@ -5,6 +5,7 @@ import { User, UserRoleEnum } from '@/types';
 import { ServicesPaginated } from '@/types/service';
 import { Head, Link } from '@inertiajs/vue3';
 import ServiceCard from '../components/ServiceCard.vue';
+import Pagination from '../components/Pagination.vue';
 
 defineOptions({
     layout: {
@@ -24,8 +25,6 @@ const props = defineProps<{
     services: ServicesPaginated
 }>()
 
-console.log(props.services.data.length);
-
 </script>
 
 <template>
@@ -41,8 +40,9 @@ console.log(props.services.data.length);
             </div>
         </section>
 
-        <section v-else>
+        <section v-else class="mb-10">
             <ServiceCard :services="services.data" :client="auth.user"/>
+            <Pagination :pagination-links="services.links" />
         </section>
     </template>
 
