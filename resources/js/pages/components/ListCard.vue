@@ -7,24 +7,27 @@ import { PencilIcon, Trash } from '@lucide/vue';
 
 <template>
     <article
-        class="w-[90%] mx-auto rounded-xl border border-zinc-200 border-l-4 border-l-emerald-600 bg-white p-list-card text-zinc-900 shadow-sm"
+        class="w-[93%] sm:w-[90%] mx-auto rounded-xl border border-zinc-200 border-l-4 border-l-emerald-600 bg-white py-4 px-list-card text-zinc-900 shadow-sm"
     >
-        <div class="flex flex-row gap-4 text-list-card  items-center justify-between">
-            <!-- Service name and details -->
-            <div class="min-w-0">
-                <h2 class="truncate font-semibold">Haircut</h2>
-                <p class="text-zinc-600">€30 · 45 min</p>
-            </div>
+        <div class="flex flex-row text-list-card  items-center justify-between">
+            <div class="flex gap-list-card-gap-left-side">
+                <!-- Service name and details -->
+                <div class="min-w-0">
+                    <h2 class="truncate font-semibold">Haircut</h2>
+                    <p class="text-zinc-600">€30 · 45 min</p>
+                </div>
 
-            <!-- Booking stats -->
-            <div class="">
-                <p class="font-semibold">16 bookings</p>
-                <p class="text-zinc-600">this week · €480</p>
+                <!-- Booking stats -->
+                <div class="">
+                    <p class="font-semibold">16 bookings</p>
+                    <p class="text-zinc-600">this week · €480</p>
+                </div>
+
             </div>
 
             <!-- Status and actions -->
-            <div class="flex items-center gap-2 sm:ml-auto">
-                <span class="mr-2 whitespace-nowrap font-semibold text-emerald-700">
+            <div class="flex items-center gap-list-card-gap-right-side">
+                <span class="whitespace-nowrap font-semibold text-emerald-700">
                     <span aria-hidden="true">●</span> Active
                 </span>
 
