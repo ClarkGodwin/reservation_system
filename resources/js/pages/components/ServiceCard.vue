@@ -18,7 +18,7 @@ defineProps<{
         <section v-for="service in services" :key="service.id" class="h-full">
             <article v-if="service.creator"
                 class="w-service-card  h-full flex flex-col overflow-hidden  rounded-2xl border border-surface-400 dark:border-dark-surface-400 bg-surface-100 dark:bg-transparent text-zinc-900 pb-service-card-pb">
-                <div class="relative h-[68px] bg-dark-surface-400">
+                <div class="relative h-17 bg-dark-surface-400">
                     <img :src="service.creator.avatar ? service.creator.avatar : DEFAULT_AVATAR"
                         :alt="getInitials(service.creator.name)"
                         class="absolute left-1/2 top-full grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-white dark:border-black bg-dark-surface-400 dark:bg-surface-400 text-sm font-bold text-white dark:text-black">
@@ -50,7 +50,7 @@ defineProps<{
 
                 </div>
 
-                <Button class="w-[145px] mx-auto bg-dark-surface-400 hover:bg-dark-surface-400 dark:text-white hover:cursor-pointer rounded-xl font-bold">
+                <Button class="w-36.25 mx-auto bg-dark-surface-400 hover:bg-dark-surface-400 dark:text-white hover:cursor-pointer rounded-xl font-bold">
                     Book Now
                 </Button>
             </article>

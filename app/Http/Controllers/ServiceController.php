@@ -21,10 +21,10 @@ class ServiceController extends Controller
         if (Auth::user()->role === UserRoleEnum::Client->value) {
             $query->where('is_active', true)
                 ->with('creator:id,name,avatar');
-            $rowsPerPage = 30;
+            $rowsPerPage = 12;
         } elseif (Auth::user()->role === UserRoleEnum::Vendor->value) {
             $query->where('vendor_id', Auth::id());
-            $rowsPerPage = 20;
+            $rowsPerPage = 15;
         } else {
             abort(403); // if other roles try to access the link from the search bar
         }
