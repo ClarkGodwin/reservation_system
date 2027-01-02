@@ -19,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property string $email
  * @property string $role
+ * @property float $note
  * @property string $avatar
  * @property Carbon|null $email_verified_at
  * @property string $password

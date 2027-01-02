@@ -13,6 +13,7 @@ Table Users {
     email_verified_at date
     password varchar(255) [not null]
     role User_roles [not null]
+    note decimal //overall note for vendors calculated using the average of notes of  the services they provide
     avatar varchar(255)
     created_at datetime [default: `now()`]
     updated_at datetime [default: `now()`]
