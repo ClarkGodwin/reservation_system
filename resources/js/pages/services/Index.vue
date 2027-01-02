@@ -4,9 +4,9 @@ import { create, index } from '@/routes/service';
 import { User, UserRoleEnum } from '@/types';
 import { ServicesPaginated } from '@/types/service';
 import { Head, Link } from '@inertiajs/vue3';
-import ServiceCard from '../components/ServiceCard.vue';
 import Pagination from '../components/Pagination.vue';
 import VendorServicesList from '../components/VendorServicesList.vue';
+import ClientServicesCard from '../components/ClientServicesCard.vue';
 
 defineOptions({
     layout: {
@@ -44,7 +44,7 @@ const props = defineProps<{
         </section>
 
         <section v-else class="mb-10">
-            <ServiceCard :services="services.data" :client="auth.user"/>
+            <ClientServicesCard :services="services.data" :client="auth.user"/>
             <Pagination :pagination-links="services.links" />
         </section>
     </template>

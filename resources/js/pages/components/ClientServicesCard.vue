@@ -14,10 +14,10 @@ defineProps<{
 </script>
 
 <template>
-    <section class="w-service-card-grid mx-auto grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 justify-items-center gap-10 my-service-card-grid-my">
+    <section class="w-client-services-card-grid mx-auto grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 justify-items-center gap-10 my-client-services-card-grid-my">
         <section v-for="service in services" :key="service.id" class="h-full">
             <article v-if="service.creator"
-                class="w-service-card  h-full flex flex-col overflow-hidden  rounded-2xl border border-surface-400 dark:border-dark-surface-400 bg-surface-100 dark:bg-transparent text-zinc-900 pb-service-card-pb">
+                class="w-client-services-card  h-full flex flex-col overflow-hidden  rounded-2xl border border-surface-400 dark:border-dark-surface-400 bg-surface-100 dark:bg-transparent text-zinc-900 pb-client-services-card-pb">
                 <div class="relative h-17 bg-dark-surface-400">
                     <img :src="service.creator.avatar ? service.creator.avatar : DEFAULT_AVATAR"
                         :alt="getInitials(service.creator.name)"
