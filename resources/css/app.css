@@ -69,6 +69,8 @@
     /*for the listCard component */
     --text-list-card: clamp(0.625rem,0.563rem + 0.313vw,0.938rem);
     --spacing-list-card: clamp(0.375rem, 0.25rem + 0.625vw, 1rem);
+    /*this is the gap of the list of services in Listcard*/
+    --spacing-list-card-flex-gap: clamp(1.125rem,0.95rem + 0.875vw,2rem);
 
     /*inside the listCard component, there are 2 div separated by justify-center, this gap is for the left side div which has two other div inside of it, these are the one the gap is for*/
     --spacing-list-card-gap-left-side: clamp(0.5rem, 0.4rem + 0.5vw, 1rem);

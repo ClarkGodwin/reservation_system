@@ -34,9 +34,9 @@ const compactPagination = computed<CompactItem[]>(() => {
     const currentPageIndex = pageLinks.findIndex(({ link }) => link.active);
     const startIndex = Math.max(
         0,
-        Math.min(currentPageIndex - 1, pageLinks.length - 3),
+        Math.min(currentPageIndex - 1, pageLinks.length - 5),
     );
-    const visiblePages = pageLinks.slice(startIndex, startIndex + 3);
+    const visiblePages = pageLinks.slice(startIndex, startIndex + 5);
     const result: CompactItem[] = [];
 
     if (previousLink) {

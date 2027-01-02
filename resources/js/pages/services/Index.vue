@@ -32,6 +32,8 @@ const props = defineProps<{
 
     <Head title="Services" />
 
+
+    <!-- Display for the clients -->
     <template v-if="auth.user.role == UserRoleEnum.Client">
         <section class="min-h-[90%]" v-if="services.data.length == 0">
             <div class="w-fit mx-auto flex flex-col justify-center items-center gap-no-service min-h-[90%] text-no-service">
@@ -47,6 +49,8 @@ const props = defineProps<{
         </section>
     </template>
 
+
+    <!-- Display for the vendors -->
     <template v-else-if="auth.user.role == UserRoleEnum.Vendor">
         <section class="min-h-[90%]" v-if="services.data.length == 0">
             <div class="w-fit mx-auto flex flex-col justify-center items-center gap-no-service min-h-[90%] text-no-service">
@@ -61,8 +65,9 @@ const props = defineProps<{
             </div>
         </section>
 
-        <section v-else>
-            <ListCard/>
+        <section v-else class="mb-10">
+            <ListCard :services="services.data" :client="auth.user"/>
+            <Pagination :pagination-links="services.links" />
         </section>
 
     </template>
