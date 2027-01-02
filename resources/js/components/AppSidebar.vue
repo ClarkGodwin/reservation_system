@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { UserRoleEnum, type NavItem } from '@/types';
-import { create, index } from '@/routes/service';
+import { create, index, edit } from '@/routes/service';
 
 const mainNavItems: NavItem[] = [
     {
@@ -31,6 +31,7 @@ const mainNavItems: NavItem[] = [
         activeUrls: [
             index(),
             create(),
+            edit(),
         ],
     },
 ];
