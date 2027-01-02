@@ -29,6 +29,7 @@ class ServiceFactory extends Factory
             'description' => $this->faker->paragraph(100),
             'session_duration_minutes' => $this->faker->randomElement([15, 30, 60, 90, 120]),
             'price_per_session' => $this->faker->numberBetween(1, 500),
+            'is_active' => fake()->boolean(),
         ];
     }
 }

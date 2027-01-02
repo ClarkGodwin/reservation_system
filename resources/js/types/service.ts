@@ -11,6 +11,7 @@ export type Service = {
     description: string;
     session_duration_minutes: number;
     price_per_session: number;
+    is_active: boolean;
     creator?: User;
     created_at: string;
     updated_at: string;

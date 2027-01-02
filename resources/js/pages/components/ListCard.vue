@@ -63,13 +63,15 @@ defineProps<{
 
                 <!-- Status and actions -->
                 <div class="flex items-center gap-list-card-gap-right-side">
-                    <span class="whitespace-nowrap font-semibold text-emerald-700 dark:text-emerald-400">
-                        <span aria-hidden="true">●</span> Active
+                    <span class="whitespace-nowrap font-semibold"
+                    :class="[service.is_active? ' text-emerald-700 dark:text-emerald-400' : 'text-gray-400 dark:text-gray-500']"
+                    >
+                        <span aria-hidden="true">●</span> {{ service.is_active? 'Active' : 'Inactive' }}
                     </span>
 
-                    <PencilIcon class="size-list-card-icons text-yellow-700 dark:text-yellow-400" />
+                    <PencilIcon class="size-list-card-icons text-yellow-500 dark:text-yellow-400" />
 
-                    <Trash class="size-list-card-icons text-red-700 dark:text-red-400" />
+                    <Trash class="size-list-card-icons text-red-500 dark:text-red-400" />
 
                 </div>
             </div>
