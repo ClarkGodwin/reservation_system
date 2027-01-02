@@ -1,7 +1,27 @@
 <script setup lang="ts">
+import Button from '@/components/ui/button/Button.vue';
+import { create } from '@/routes/service';
 import { User } from '@/types';
 import { Service } from '@/types/service';
+import { Link } from '@inertiajs/vue3';
 import { PencilIcon, Trash } from '@lucide/vue';
+
+function truncateText(text: string, numberOfCharacters :number = 10): string {
+    return text.length > numberOfCharacters ? `${text.slice(0, numberOfCharacters)}...` : text;
+}
+
+function formatDuration(minutes: number): string {
+    if (minutes < 60) {
+        return `${minutes} min`;
+    }
+
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    return remainingMinutes === 0
+        ? `${hours} h`
+        : `${hours} h ${remainingMinutes} min`;
+}
 
 defineProps<{
     services: Service[]
@@ -12,16 +32,25 @@ defineProps<{
 </script>
 
 <template>
+
+    <section>
+        <Link :href="create()">
+            <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100">
+                Create a service
+            </Button>
+        </Link>
+    </section>
+
     <section class="flex flex-col gap-list-card-flex-gap">
         <article v-for="service in services" :key="service.id"
-            class="w-[93%] sm:w-[90%] mx-auto rounded-xl border border-zinc-200 dark:border-dark-surface-400 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 bg-white dark:bg-transparent py-4 px-list-card text-zinc-900 shadow-sm"
-        >
+            class="w-[93%] sm:w-[90%] mx-auto rounded-xl border border-zinc-200 dark:border-dark-surface-400 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 bg-white dark:bg-transparent py-4 px-list-card text-zinc-900 shadow-sm">
             <div class="flex flex-row text-list-card  items-center justify-between">
                 <div class="flex gap-list-card-gap-left-side">
                     <!-- Service name and details -->
                     <div class="min-w-0">
-                        <h2 class="truncate font-semibold dark:text-white">Haircut</h2>
-                        <p class="text-zinc-600 dark:text-surface-400">€30 · 45 min</p>
+                        <h2 class="sm:hidden truncate font-semibold dark:text-white">{{ truncateText(service.name) }}</h2>
+                        <h2 class="hidden sm:inline truncate font-semibold dark:text-white">{{ truncateText(service.name, 35) }}</h2>
+                        <p class="text-zinc-600 dark:text-surface-400">€{{ service.price_per_session}} · {{ formatDuration(service.session_duration_minutes) }}</p>
                     </div>
 
                     <!-- Booking stats -->
@@ -38,9 +67,9 @@ defineProps<{
                         <span aria-hidden="true">●</span> Active
                     </span>
 
-                    <PencilIcon class="size-list-card-icons text-yellow-700 dark:text-yellow-400"/>
+                    <PencilIcon class="size-list-card-icons text-yellow-700 dark:text-yellow-400" />
 
-                    <Trash class="size-list-card-icons text-red-700 dark:text-red-400"/>
+                    <Trash class="size-list-card-icons text-red-700 dark:text-red-400" />
 
                 </div>
             </div>
