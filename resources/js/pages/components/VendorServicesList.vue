@@ -4,7 +4,7 @@ import { create } from '@/routes/service';
 import { User } from '@/types';
 import { Service } from '@/types/service';
 import { Link } from '@inertiajs/vue3';
-import { PencilIcon, Trash } from '@lucide/vue';
+import { PencilIcon, Plus, Trash } from '@lucide/vue';
 
 function truncateText(text: string, numberOfCharacters :number = 10): string {
     return text.length > numberOfCharacters ? `${text.slice(0, numberOfCharacters)}...` : text;
@@ -35,9 +35,10 @@ defineProps<{
 
     <section class="w-[90%] mx-auto mb-service-margin flex justify-end">
         <Link :href="create()">
-            <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100 text-(length:--text-vendor-services-list-add-service-button)">
-                Add a service
-            </Button>
+            <!-- <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100">
+                +
+            </Button> -->
+            <Plus class="size-vendor-services-list-add-service-button bg-dark-surface-300 text-surface-100 p-vendor-services-list-add-service-p rounded-[6px]"/>
         </Link>
     </section>
 
