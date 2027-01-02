@@ -33,10 +33,10 @@ defineProps<{
 
 <template>
 
-    <section>
+    <section class="w-[90%] mx-auto mb-service-margin flex justify-end">
         <Link :href="create()">
-            <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100">
-                Create a service
+            <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100 text-(length:--text-list-card-add-service-button)">
+                Add a service
             </Button>
         </Link>
     </section>

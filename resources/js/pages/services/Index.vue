@@ -65,7 +65,7 @@ const props = defineProps<{
             </div>
         </section>
 
-        <section v-else class="my-10">
+        <section v-else class="my-service-margin">
             <ListCard :services="services.data" :client="auth.user"/>
             <Pagination :pagination-links="services.links" />
         </section>
