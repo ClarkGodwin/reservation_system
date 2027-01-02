@@ -35,17 +35,17 @@ defineProps<{
 
     <section class="w-[90%] mx-auto mb-service-margin flex justify-end">
         <Link :href="create()">
-            <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100 text-(length:--text-list-card-add-service-button)">
+            <Button class="hover:cursor-pointer text-surface-100 dark:text-dark-surface-100 text-(length:--text-vendor-services-list-add-service-button)">
                 Add a service
             </Button>
         </Link>
     </section>
 
-    <section class="flex flex-col gap-list-card-flex-gap">
+    <section class="flex flex-col gap-vendor-services-list-flex-gap">
         <article v-for="service in services" :key="service.id"
-            class="w-[93%] sm:w-[90%] mx-auto rounded-xl border border-zinc-200 dark:border-dark-surface-400 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 bg-white dark:bg-transparent py-4 px-list-card text-zinc-900 shadow-sm">
-            <div class="flex flex-row text-list-card  items-center justify-between">
-                <div class="flex gap-list-card-gap-left-side">
+            class="w-[93%] sm:w-[90%] mx-auto rounded-xl border border-zinc-200 dark:border-dark-surface-400 border-l-4 border-l-emerald-600 dark:border-l-emerald-400 bg-white dark:bg-transparent py-4 px-vendor-services-list text-zinc-900 shadow-sm">
+            <div class="flex flex-row text-vendor-services-list  items-center justify-between">
+                <div class="flex gap-vendor-services-list-gap-left-side">
                     <!-- Service name and details -->
                     <div class="min-w-0">
                         <h2 class="sm:hidden truncate font-semibold dark:text-white">{{ truncateText(service.name) }}</h2>
@@ -62,16 +62,16 @@ defineProps<{
                 </div>
 
                 <!-- Status and actions -->
-                <div class="flex items-center gap-list-card-gap-right-side">
+                <div class="flex items-center gap-vendor-services-list-gap-right-side">
                     <span class="whitespace-nowrap font-semibold"
                     :class="[service.is_active? ' text-emerald-700 dark:text-emerald-400' : 'text-gray-400 dark:text-gray-500']"
                     >
                         <span aria-hidden="true">●</span> {{ service.is_active? 'Active' : 'Inactive' }}
                     </span>
 
-                    <PencilIcon class="size-list-card-icons text-yellow-500 dark:text-yellow-400" />
+                    <PencilIcon class="size-vendor-services-list-icons text-yellow-500 dark:text-yellow-400" />
 
-                    <Trash class="size-list-card-icons text-red-500 dark:text-red-400" />
+                    <Trash class="size-vendor-services-list-icons text-red-500 dark:text-red-400" />
 
                 </div>
             </div>

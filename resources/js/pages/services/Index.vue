@@ -6,7 +6,7 @@ import { ServicesPaginated } from '@/types/service';
 import { Head, Link } from '@inertiajs/vue3';
 import ServiceCard from '../components/ServiceCard.vue';
 import Pagination from '../components/Pagination.vue';
-import ListCard from '../components/ListCard.vue';
+import VendorServicesList from '../components/VendorServicesList.vue';
 
 defineOptions({
     layout: {
@@ -66,7 +66,7 @@ const props = defineProps<{
         </section>
 
         <section v-else class="my-service-margin">
-            <ListCard :services="services.data" :client="auth.user"/>
+            <VendorServicesList :services="services.data" :client="auth.user"/>
             <Pagination :pagination-links="services.links" />
         </section>
 
